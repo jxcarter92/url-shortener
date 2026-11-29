@@ -59,9 +59,18 @@ def test_redirect_unknown_code():
     # Assert: check what came out  
     assert response.status_code == 404# wrong url shows a "404 not found"
     
+def test_healthz():
+    #Arrange:swap the real Redis for the dummy
+    fake_r = fakeredis.FakeRedis(decode_responses=True)
+    app_module.r = fake_r
+    # Dont need set since ping doesnt read any links
+    client = app.test_client()# Visit site
+    response = client.get("/healthz")
 
-
-
+    assert response.status_code == 200
+    # Assert response.json for 2 checks. response.json hands back to you as a dict, so you look things up by key
+    assert response.json["status"] == "ok"
+    assert response.json["redis"] == "connected"
 
 
 
