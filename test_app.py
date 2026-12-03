@@ -72,6 +72,24 @@ def test_healthz():
     assert response.json["status"] == "ok"
     assert response.json["redis"] == "connected"
 
+def test_stored_links():
+    # Arrange:swap the real Redis for the dummy
+    fake_r = fakeredis.FakeRedis(decode_responses=True)
+    app_module.r = fake_r
+    fake_r.set("EK0ZaQ", "https://github.com/jxcarter92")#short key and long_url are being checked in assert response.json
+    fake_r.set("qRNGdA", "https://kubernetes.io")
+    fake_r.set("url:https://github.com/jxcarter92","EK0ZaQ")#reverse key(url:{long_url}) tests def stored_links(): for loop
+    fake_r.set("url:https://kubernetes.io","qRNGdA")
+    client = app.test_client()#fake browser
+    # Act
+    response = client.get("/links")
+    # Assert
+    assert response.status_code == 200 
+    assert response.json == {#Test the return value in def stored_links():
+    "message": "successfully retrieved - 2 links",
+    "links": {"EK0ZaQ":"https://github.com/jxcarter92", "qRNGdA":"https://kubernetes.io"},
+    "links_stored": 2
+    }
 
 
 
