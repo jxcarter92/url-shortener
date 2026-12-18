@@ -21,7 +21,7 @@ spec:
         fsGroup: 999
       containers:
       - name: redis
-        image: redis:7
+        image: redis:8
         args: ["--requirepass", "$(REDIS_PASSWORD)", "--appendonly", "yes"]
         env:
         - name: REDIS_PASSWORD
