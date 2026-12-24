@@ -53,5 +53,5 @@ def stored_links():
         "links_stored": count
         }#return, best practice is to have all keys: lowercase and no spaces!
 
-if __name__ == "__main__":
+if __name__ == "__main__":#test
     app.run(host="0.0.0.0", port=5000)
