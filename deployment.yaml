@@ -6,6 +6,7 @@ metadata:
     app: url-shortener
 spec:
   replicas: 3
+  revisionHistoryLimit: 3
   selector:
     matchLabels:
       app: url-shortener
